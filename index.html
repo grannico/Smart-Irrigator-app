@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Irrigation Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Irrigazione Intelligente</h1>
+            <p>STM32 BLE Monitor</p>
+        </header>
+
+        <main>
+            <section class="card connection-card">
+                <h2>Connessione</h2>
+                <button id="connectBtn" class="btn primary">Connetti STM32</button>
+                <p id="statusText" class="status disconnected">Disconnesso</p>
+            </section>
+
+            <section class="card data-card">
+                <h2>Stato Attuale</h2>
+                <div class="data-grid">
+                    <div class="data-box">
+                        <span class="label">Umidità Terreno</span>
+                        <span id="soilMoisture" class="value">--%</span>
+                    </div>
+                    <div class="data-box">
+                        <span class="label">Temperatura</span>
+                        <span id="temperature" class="value">--°C</span>
+                    </div>
+                </div>
+                
+                <div class="status-box">
+                    <h3>Decisione Rete Neurale:</h3>
+                    <div id="aiDecision" class="decision-indicator neutral">In attesa...</div>
+                </div>
+            </section>
+
+            <section class="card history-card">
+                <h2>Storico Eventi</h2>
+                <ul id="eventHistory" class="history-list">
+                    <!-- Events injected by JS -->
+                </ul>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
