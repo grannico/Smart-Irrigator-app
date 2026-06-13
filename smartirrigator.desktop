@@ -1,0 +1,7 @@
+[Desktop Entry]
+Name=Smart Irrigator
+Exec=smartirrigator
+Icon=assets/icon.svg
+Terminal=false
+Type=Application
+X-Lomiri-Touch=true

@@ -20,6 +20,7 @@ connectBtn.addEventListener('click', async () => {
 
     try {
         statusText.textContent = "Ricerca dispositivi...";
+        statusText.className = "status disconnected";
         
         // Richiesta dispositivo Bluetooth
         bluetoothDevice = await navigator.bluetooth.requestDevice({

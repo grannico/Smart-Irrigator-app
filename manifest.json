@@ -1,0 +1,15 @@
+{
+    "name": "smartirrigator.pink-floyd",
+    "description": "Dashboard Dark Luxury per Smart Irrigator",
+    "architecture": "$ENV{CLICK_ARCH}",
+    "title": "Smart Irrigator",
+    "hooks": {
+        "smartirrigator": {
+            "apparmor": "smartirrigator.apparmor",
+            "desktop": "smartirrigator.desktop"
+        }
+    },
+    "version": "1.0.0",
+    "maintainer": "Pink Floyd <pinkfloyd@email.com>",
+    "framework": "ubuntu-sdk-20.04"
+}

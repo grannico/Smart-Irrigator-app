@@ -1,0 +1,8 @@
+{
+    "policy_groups": [
+        "networking",
+        "webview",
+        "bluetooth"
+    ],
+    "policy_version": 20.04
+}
