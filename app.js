@@ -127,3 +127,31 @@ function addHistoryEvent(message, type = "neutral") {
         eventHistoryEl.removeChild(eventHistoryEl.lastChild);
     }
 }
+
+// ==========================================
+// MODALITÀ SIMULATORE (Test senza Hardware)
+// ==========================================
+const simulateBtn = document.getElementById('simulateBtn');
+if (simulateBtn) {
+    simulateBtn.addEventListener('click', () => {
+        // Genera valori finti casuali
+        const fakeMoisture = (Math.random() * (800 - 400) + 400).toFixed(1); // Tra 400 e 800
+        const fakeTemp = (Math.random() * (35 - 15) + 15).toFixed(1);        // Tra 15 e 35
+        
+        // Simula la logica dell'AI (sopra 600 irriga, sotto no)
+        const fakeStatus = fakeMoisture > 600 ? "IRRIGATE" : "DO NOT IRRIGATE";
+        
+        // Costruisci la stringa JSON identica a quella che manda la STM32
+        const fakeJsonString = JSON.stringify({
+            status: fakeStatus,
+            sm: parseFloat(fakeMoisture),
+            t: parseFloat(fakeTemp)
+        });
+        console.log("Simulazione ricezione BLE:", fakeJsonString);
+        // Se l'app ha cambiato l'interfaccia, forzala a sembrare connessa
+        document.getElementById('statusText').textContent = "Connesso (Modalità Simulatore)";
+        document.getElementById('statusText').className = "status connected";
+        // Passa i dati finti alla tua funzione originale come se arrivassero dal Bluetooth
+        parsePacket(fakeJsonString);
+    });
+}
